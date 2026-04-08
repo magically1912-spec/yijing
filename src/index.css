@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8860b;
+  --color-paper-50: #fdfcf0;
+  --color-paper-100: #f5f2e0;
+  --color-paper-200: #e8e4c8;
+  --color-paper-300: #dcd8b0;
+  --color-paper-400: #c8c4a0;
+  --color-cosmic-800: #1a1a2e;
+  --color-cosmic-900: #16213e;
+}
+
+@layer base {
+  body {
+    @apply bg-paper-50 text-stone-900 font-serif;
+    background-image: url("https://www.transparenttextures.com/patterns/handmade-paper.png");
+  }
+
+  .dark body {
+    @apply bg-cosmic-900 text-paper-50;
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-gold-500/20 rounded-2xl shadow-xl;
+  }
+
+  .dark .glass-card {
+    @apply bg-cosmic-800/40 border-gold-500/10;
+  }
+
+  .btn-gold {
+    @apply bg-gold-500 hover:bg-gold-600 text-white px-6 py-3 rounded-full font-medium transition-all transform hover:scale-105 active:scale-95 shadow-lg;
+  }
+}
